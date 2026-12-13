@@ -1,0 +1,62 @@
+{
+  "aarav_worried": {
+    "x": 0.5004,
+    "y": 0.3165,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "aarav_confused": {
+    "x": 0.5004,
+    "y": 0.3165,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "aarav_calm_explaining": {
+    "x": 0.5004,
+    "y": 0.3165,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "aarav_serious_warning": {
+    "x": 0.5004,
+    "y": 0.3165,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "aarav_confident_smile": {
+    "x": 0.5004,
+    "y": 0.3165,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "kabir_worried": {
+    "x": 0.5004,
+    "y": 0.3519,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "kabir_confused": {
+    "x": 0.5004,
+    "y": 0.3519,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "kabir_calm_explaining": {
+    "x": 0.5004,
+    "y": 0.3519,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "kabir_serious_warning": {
+    "x": 0.5004,
+    "y": 0.3519,
+    "w": 0.0641,
+    "source": "user"
+  },
+  "kabir_confident_smile": {
+    "x": 0.5004,
+    "y": 0.3519,
+    "w": 0.0641,
+    "source": "user"
+  }
+}
