@@ -1,0 +1,21 @@
+{
+  "slots": [
+    {"slot": 1, "publish_utc": "07:00", "ist_label": "12:30 PM IST"},
+    {"slot": 2, "publish_utc": "14:30", "ist_label": "08:00 PM IST"}
+  ],
+  "min_qa_score": 8.5,
+  "word_count": {"min": 105, "max": 155},
+  "duration_s": {"target_min": 45, "target_max": 58, "hard_min": 38, "hard_max": 60},
+  "retries": {"script_regenerations": 3, "render": 2, "http_attempts": 4, "backoff_base_s": 2},
+  "models": {
+    "gemini": ["gemini-3.8-flash", "gemini-3.5-flash-lite"],
+    "groq": "openai/gpt-oss-120b",
+    "image": "black-forest-labs/FLUX.1-schnell",
+    "image_provider": "auto",
+    "whisper": "tiny"
+  },
+  "youtube": {"category_id": "27", "caption_language": "hi", "caption_name": "Hinglish", "contains_synthetic_media": false},
+  "pillars": ["Career & High-Income Skills", "20s Money & Investing Traps", "Focus & Dopamine Control",
+              "Communication & Negotiation", "AI & Productivity Leverage", "Discipline & Fitness Consistency",
+              "Long-Term Decision Frameworks"]
+}

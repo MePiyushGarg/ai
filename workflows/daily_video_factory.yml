@@ -1,0 +1,80 @@
+name: daily-video-factory
+on:
+  schedule:
+    - cron: '30 1 * * *'
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render only, do not upload
+        type: boolean
+        default: true
+      episode_id:
+        description: Specific episode (optional)
+        type: string
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: repo-state-lock
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      AARAV_ELEVENLABS_VOICE_ID: ${{ secrets.AARAV_ELEVENLABS_VOICE_ID }}
+      KABIR_ELEVENLABS_VOICE_ID: ${{ secrets.KABIR_ELEVENLABS_VOICE_ID }}
+      SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      TTS_PROVIDER: ${{ vars.TTS_PROVIDER }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.u2net
+          key: assets-v1-${{ hashFiles('config/characters.json') }}
+      - run: pip install -r requirements.txt
+      - name: Build any missing assets
+        run: python bootstrap_assets.py
+      - name: Keep characters permanently (committed, not cached)
+        if: always()
+        run: |
+          bash .github/commit_state.sh "chore: lock character sprites" assets/characters
+      - name: Run pipeline
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          EPISODE_ID: ${{ inputs.episode_id }}
+        run: |
+          args=()
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$EPISODE_ID" ]; then args+=(--episode-id "$EPISODE_ID"); fi
+          python main_pipeline.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: short-${{ github.run_id }}
+          path: |
+            build/final_video.mp4
+            build/captions.srt
+            build/script.json
+            build/qa_*.json
+            build/sprite_sheet.png
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Commit state
+        if: always()
+        run: |
+          bash .github/commit_state.sh "chore: episode state" schedule/weekly_plan.json archive/INDEX.md

@@ -1,0 +1,15 @@
+{
+  "canvas": {"width": 1080, "height": 1920, "fps": 60},
+  "stage": {"base_height_px": 876, "active_scale": 1.05, "active_x": 540, "active_y": 1180,
+            "inactive_scale": 0.85, "inactive_y": 1240, "inactive_brightness": 0.72,
+            "two_shot_scale": 0.88, "two_shot_y": 1210},
+  "camera": {"zoom_max": 1.16, "punch_scale": 1.14, "shake_px": 12, "shake_frames": 12, "bg_drift_max": 1.06, "easing": "cubic_in_out"},
+  "transition": {"blur_frames": 6, "max_blur_px": 90},
+  "captions": {"y": 1460, "font": "Poppins-ExtraBold.ttf", "size": 74, "words_per_chunk": 3, "fill": "#FFFFFF",
+               "stroke": "#000000", "stroke_px": 6, "pill": "#FFD60A", "pill_text": "#000000", "max_width": 1000},
+  "audio": {"sample_rate": 48000, "voice_lufs": -16, "sfx_volume": 0.35, "music_volume": 0.10,
+            "sidechain": "threshold=0.02:ratio=6:attack=30:release=250", "master": "I=-14:TP=-1.5:LRA=7",
+            "bitrate": "192k", "speaker_pause_ms": 180, "interrupt_overlap_ms": 120},
+  "lipsync": {"rms_threshold": 0.025, "max_open_frames": 7, "closed_frames": 3},
+  "ffmpeg": {"vcodec": "libx264", "preset": "medium", "crf": 18, "pix_fmt": "yuv420p"}
+}

@@ -1,0 +1,31 @@
+{
+  "aarav": {
+    "role": "Elder brother", "age": 28, "seed": 420108,
+    "visual_prompt": "solo portrait waist-up, 28-year-old adult Indian man, mature elder brother, sharp jawline, neatly trimmed short beard, stylish thin rectangular glasses, wearing an olive-green overshirt over a fitted black crew-neck t-shirt, modern 2D semi-realistic anime illustration, clean bold lineart, cel-shaded, neutral solid studio background, centered",
+    "tts": {
+      "elevenlabs": {"voice_env": "AARAV_ELEVENLABS_VOICE_ID", "default_voice_id": "pNInz6obpgDQGcFmaJgB", "model_id": "eleven_multilingual_v2",
+        "voice_settings": {"stability": 0.55, "similarity_boost": 0.82, "style": 0.20, "use_speaker_boost": true}},
+      "sarvam": {"speaker": "shubh", "pace": 0.98, "model": "bulbul:v3"},
+      "edge": {"voice": "en-IN-PrabhatNeural", "rate": "-3%", "pitch": "-4Hz"}
+    },
+    "stage": {"two_shot_x": 770, "background_x": 860, "placeholder_color": [107, 122, 62]}
+  },
+  "kabir": {
+    "role": "Younger brother", "age": 22, "seed": 840216,
+    "visual_prompt": "solo portrait waist-up, 22-year-old adult Indian young man, younger brother in early twenties, clean-shaven, expressive eyebrows, tousled modern black hair, wearing a navy-blue casual hoodie, modern 2D semi-realistic anime illustration, clean bold lineart, cel-shaded, neutral solid studio background, centered",
+    "tts": {
+      "elevenlabs": {"voice_env": "KABIR_ELEVENLABS_VOICE_ID", "default_voice_id": "TxGEqnHWrfWFTfGW9XjX", "model_id": "eleven_multilingual_v2",
+        "voice_settings": {"stability": 0.40, "similarity_boost": 0.80, "style": 0.35, "use_speaker_boost": true}},
+      "sarvam": {"speaker": "manan", "pace": 1.06, "model": "bulbul:v3"},
+      "edge": {"voice": "hi-IN-MadhurNeural", "rate": "+7%", "pitch": "+5Hz"}
+    },
+    "stage": {"two_shot_x": 310, "background_x": 220, "placeholder_color": [36, 56, 110]}
+  },
+  "emotion_prompts": {
+    "worried": "worried tense expression, furrowed brows, closed mouth",
+    "confused": "confused puzzled expression, one eyebrow raised, closed mouth",
+    "calm_explaining": "calm relaxed expression, attentive eyes, closed mouth",
+    "serious_warning": "serious stern expression, focused eyes, closed mouth",
+    "confident_smile": "confident warm closed-lip smile, bright eyes"
+  }
+}

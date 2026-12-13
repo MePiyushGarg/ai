@@ -1,0 +1,27 @@
+name: weekly-scheduler
+on:
+  schedule:
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repo-state-lock
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install pydantic requests
+      - run: python agents/agent_1_weekly_planner.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - name: Commit plan
+        run: |
+          bash .github/commit_state.sh "chore: weekly plan" schedule/weekly_plan.json

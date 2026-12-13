@@ -1,0 +1,11 @@
+numpy>=1.26,<3
+Pillow>=10.3
+pydantic>=2.7,<3
+requests>=2.32
+edge-tts>=7.2
+faster-whisper>=1.1
+huggingface_hub>=0.30
+rembg[cpu]>=2.0.60
+google-api-python-client>=2.130
+google-auth>=2.30
+google-auth-oauthlib>=1.2
