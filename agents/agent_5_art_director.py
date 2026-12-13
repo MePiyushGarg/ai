@@ -89,6 +89,22 @@ def open_mouth(sprite: Image.Image, anchor: dict) -> Image.Image:
     return out
 
 
+def user_portrait(who: str) -> Image.Image | None:
+    """Optional hand-supplied art: assets/<who>.png|jpg|jpeg|webp, used for all five emotions."""
+    found = next((p for p in (ASSETS / f"{who}.{ext}" for ext in ("png", "jpg", "jpeg", "webp")) if p.exists()), None)
+    if found is None:
+        return None
+    img = Image.open(found).convert("RGBA")
+    if img.getchannel("A").getextrema()[0] == 255:  # opaque, so remove the background
+        img = cut_out(img)
+    img = img.crop(img.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
+    scale = min(SPRITE_W / img.width, SPRITE_H / img.height)
+    img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
+    canvas = Image.new("RGBA", (SPRITE_W, SPRITE_H), (0, 0, 0, 0))
+    canvas.alpha_composite(img, ((SPRITE_W - img.width) // 2, SPRITE_H - img.height))
+    return canvas
+
+
 def ensure_sprites(placeholder: bool = False, force: bool = False) -> None:
     """Create the 20 sprites once. Existing files are never regenerated, so identity cannot drift.
     Edit assets/characters/rig.json to move a mouth, then delete that *_open.png and re-run."""
@@ -97,12 +113,15 @@ def ensure_sprites(placeholder: bool = False, force: bool = False) -> None:
     placeholder = placeholder or os.getenv("ALLOW_PLACEHOLDER") == "1"
     rig = load_rig()
     for who in ("aarav", "kabir"):
+        portrait = None if placeholder else user_portrait(who)
         for emotion in EMOTIONS:
             closed, opened = sprite_path(who, emotion, False), sprite_path(who, emotion, True)
             key = f"{who}_{emotion}"
             if force or not closed.exists():
                 if placeholder:
                     img, source = draw_placeholder(who, emotion), "placeholder"
+                elif portrait is not None:
+                    img, source = portrait, "user"
                 else:
                     prompt = f"{chars[who]['visual_prompt']}, {chars['emotion_prompts'][emotion]}"
                     img, source = cut_out(flux(prompt, chars[who]["seed"], SPRITE_W, SPRITE_H)), "flux"
